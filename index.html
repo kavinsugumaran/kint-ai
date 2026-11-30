@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e0f12" />
+  <meta name="color-scheme" content="dark light" />
+  <title>KinT AI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c6aef'/%3E%3Cpath d='M16 5.5l1.7 6.3L24 13.5l-6.3 1.7L16 21.5l-1.7-6.3L8 13.5l6.3-1.7z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="./stylee7.css" />
+  <script>
+    try {
+      if (localStorage.getItem("myownai_theme") === "light") {
+        document.documentElement.classList.add("light");
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f4f3f8");
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#prompt">Skip to message</a>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Chat history">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <span>KinT AI</span>
+      </div>
+      <button class="new-chat" id="newChat" type="button">＋ <span>New chat</span></button>
+      <div class="side-label" id="chatListLabel">Your chats</div>
+      <div id="chatList" class="chat-list" role="list" aria-labelledby="chatListLabel"></div>
+      <div class="sidebar-bottom">
+        <div class="profile-dot" aria-hidden="true">K</div>
+        <div>
+          <strong>Personal workspace</strong>
+          <small>Private to this browser</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="mobileMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <p class="model-label" aria-live="polite"><span class="status-dot" id="statusDot" aria-hidden="true"></span><span id="statusText">Free AI · Web research</span></p>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">☼</button>
+      </header>
+
+      <section class="conversation" id="conversation" aria-label="Conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon" aria-hidden="true">✦</div>
+          <p class="eyebrow">Your personal AI assistant</p>
+          <h1>What can I help<br /><span>you explore?</span></h1>
+          <p class="welcome-copy">Ask a question, explore an idea, or research something on the web.</p>
+          <div class="suggestions">
+            <button class="suggestion" type="button" data-prompt="Explain how artificial intelligence works in simple words."><b aria-hidden="true">✧</b><span><strong>Learn something</strong><small>Explain AI in simple words</small></span></button>
+            <button class="suggestion" type="button" data-prompt="What are the latest developments in 6G technology?"><b aria-hidden="true">⌕</b><span><strong>Research a topic</strong><small>Find recent 6G developments</small></span></button>
+            <button class="suggestion" type="button" data-prompt="Teach me Python with a small practical example."><b aria-hidden="true">⌘</b><span><strong>Write some code</strong><small>Learn Python step by step</small></span></button>
+            <button class="suggestion" type="button" data-prompt="Give me a creative project idea for an ECE student."><b aria-hidden="true">✳</b><span><strong>Brainstorm ideas</strong><small>Find a project to build</small></span></button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite" aria-relevant="additions"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="composerForm" autocomplete="off">
+          <label class="visually-hidden" for="prompt">Message</label>
+          <textarea id="prompt" rows="1" maxlength="12000" placeholder="Message KinT AI…" enterkeyhint="send"></textarea>
+          <div class="composer-bottom">
+            <label class="research-toggle">
+              <input type="checkbox" id="webResearch" checked />
+              <span>Web research</span>
+            </label>
+            <button id="sendBtn" class="send-btn" type="submit" aria-label="Send message" disabled>↑</button>
+          </div>
+        </form>
+        <p class="disclaimer" id="toast" role="status">AI can make mistakes. Verify important information using the linked sources.</p>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <form method="dialog">
+      <h2 id="confirmTitle">Delete this chat?</h2>
+      <p>This removes the conversation from this browser. It cannot be undone.</p>
+      <div class="dialog-actions">
+        <button class="btn-ghost" value="cancel" type="submit">Cancel</button>
+        <button class="btn-danger" value="delete" type="submit">Delete</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
